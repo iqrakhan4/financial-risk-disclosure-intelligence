@@ -1,0 +1,19 @@
+# ASSUMPTIONS used by the stress model (src/models/stress.py). These are judgement calls, not data.
+# How strongly each sector's revenue moves with industrial production (1.0 = same % move)
+sector_output_sensitivity:
+  Consumer: 0.4      # staples: people keep buying toothpaste in a recession
+  Technology: 0.9
+  Healthcare: 0.3
+  Energy: 2.0        # oil and gas revenue swings far more than output (price effect)
+  Logistics: 1.2     # parcel and rail volumes track industrial activity
+# Share of operating costs that rises and falls with revenue
+sector_variable_cost_share:
+  Consumer: 0.65
+  Technology: 0.45
+  Healthcare: 0.50
+  Energy: 0.75
+  Logistics: 0.60
+# Share of debt whose interest rate resets within a year (floating rate + maturing debt)
+debt_repricing_share: 0.35
+# Company-specific revenue noise in the Monte Carlo = this x the company's own revenue-growth std dev
+idiosyncratic_noise_scale: 0.5

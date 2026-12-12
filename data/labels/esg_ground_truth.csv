@@ -1,0 +1,43 @@
+ticker,report_file,reporting_year,metric,value,unit,page,disclosed,note
+UPS,2025-ups-gri.pdf,2025,scope1,14898,thousand tCO2e,38,yes,Appendix B GHG statement
+UPS,2025-ups-gri.pdf,2024,scope1,14408,thousand tCO2e,38,yes,
+UPS,2025-ups-gri.pdf,2020,scope1,15088,thousand tCO2e,38,yes,base year
+UPS,2025-ups-gri.pdf,2025,scope2_market,540,thousand tCO2e,38,yes,
+UPS,2025-ups-gri.pdf,2024,scope2_market,636,thousand tCO2e,38,yes,
+UPS,2025-ups-gri.pdf,2020,scope2_market,728,thousand tCO2e,38,yes,base year
+UPS,2025-ups-gri.pdf,2025,scope1_2,15438,thousand tCO2e,38,yes,
+UPS,2025-ups-gri.pdf,2024,scope1_2,15044,thousand tCO2e,38,yes,
+UPS,2025-ups-gri.pdf,2020,scope1_2,15816,thousand tCO2e,38,yes,base year
+UPS,2025-ups-gri.pdf,2025,scope3,10333,thousand tCO2e,38,yes,
+UPS,2025-ups-gri.pdf,2024,scope3,9833,thousand tCO2e,38,yes,
+UPS,2025-ups-gri.pdf,2020,scope3,12059,thousand tCO2e,38,yes,base year
+CL,cp-2025-ssi-report.pdf,2020,scope1,250,thousand tCO2e,56,yes,recalculated baseline (asterisk)
+CL,cp-2025-ssi-report.pdf,2021,scope1,248,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2022,scope1,249,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2023,scope1,232,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2024,scope1,206,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2025,scope1,199,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2020,scope2_location,408,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2021,scope2_location,401,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2022,scope2_location,408,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2023,scope2_location,437,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2024,scope2_location,384,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2025,scope2_location,410,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2020,scope2_market,286,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2021,scope2_market,300,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2022,scope2_market,266,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2023,scope2_market,233,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2024,scope2_market,121,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2025,scope2_market,101,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2020,scope3,46900,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2021,scope3,41908,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2022,scope3,42292,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2023,scope3,42353,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2024,scope3,40670,thousand tCO2e,56,yes,
+CL,cp-2025-ssi-report.pdf,2025,scope3,39846,thousand tCO2e,56,yes,
+JNJ,consolidated-2025-health-for-humanity-report-jnj.pdf,2025,scope1,,,17,no,shown only as a chart; figures are in a separate performance data file
+JNJ,consolidated-2025-health-for-humanity-report-jnj.pdf,2025,scope2_market,,,17,no,chart only
+JNJ,consolidated-2025-health-for-humanity-report-jnj.pdf,2025,scope3,,,,no,not in this document
+MSFT,2025-Microsoft-Environmental-Sustainability-Report-PDF.pdf,2024,scope1,,,12,no,only % changes and a chart; absolute values in a separate Data Fact Sheet
+MSFT,2025-Microsoft-Environmental-Sustainability-Report-PDF.pdf,2024,scope2_market,,,12,no,chart only
+MSFT,2025-Microsoft-Environmental-Sustainability-Report-PDF.pdf,2024,scope3,,,12,no,chart only

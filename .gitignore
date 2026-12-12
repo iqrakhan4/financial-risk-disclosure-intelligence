@@ -1,0 +1,20 @@
+# Raw SEC / FRED / PDF downloads are not committed: size (120 MB), and FRED and company reports have
+# their own terms. Re-create them with `python run_pipeline.py --download`. data/sample/ IS committed.
+data/raw/*
+!data/raw/.gitkeep
+data/lake/*
+!data/lake/.gitkeep
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

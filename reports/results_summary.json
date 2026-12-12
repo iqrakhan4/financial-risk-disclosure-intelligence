@@ -1,0 +1,59 @@
+{
+  "xbrl_facts_flattened": 801572,
+  "flatten_engine": "engine=spark, format=parquet",
+  "companies": 29,
+  "statement_values": 6916,
+  "annual_values": 4588,
+  "quarterly_values": 2328,
+  "fiscal_years": "2021-2025 analysed (2019-2026 loaded)",
+  "validation": {
+    "checks_run": 2358,
+    "error_pass_rate": 0.9777901166018879,
+    "warnings_raised": 38,
+    "restatements_logged": 129,
+    "companies_with_missing_core_metrics": [
+      "XOM"
+    ]
+  },
+  "ratios": 30,
+  "ratio_values": 4155,
+  "macro": {
+    "series": 12,
+    "observations": 61392
+  },
+  "stress": {
+    "companies": 27,
+    "severe_median_ebit_change": -0.505,
+    "severe_coverage_below_1_5x": [
+      "KHC",
+      "INTC",
+      "CVX",
+      "FDX",
+      "CHRW",
+      "PSX",
+      "PFE",
+      "UPS",
+      "VLO"
+    ],
+    "monte_carlo_runs_per_company": 1000
+  },
+  "esg": {
+    "reports": 4,
+    "rules": {
+      "labelled_items": 42,
+      "disclosed_items": 36,
+      "not_disclosed_items": 6,
+      "extracted_in_scope": 36,
+      "correct": 36,
+      "precision": 1.0,
+      "recall": 1.0,
+      "invented_values_for_not_disclosed": 0,
+      "citation_verified_rate": 1.0,
+      "extra_values_outside_answer_key": 0
+    },
+    "llm": "skipped: no ANTHROPIC_API_KEY",
+    "rejected_by_citation_check": {},
+    "agreement_rules_vs_llm": null
+  },
+  "pipeline_seconds": 29.8
+}

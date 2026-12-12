@@ -1,0 +1,16 @@
+# Tested with Python 3.13 (versions in brackets). Python 3.11+ required.
+pandas>=2.2           # (3.0.5)
+numpy>=1.26           # (2.5.3)
+pyarrow>=15           # (26.0.1)
+sqlalchemy>=2.0       # (2.1.10)
+psycopg2-binary>=2.9  # (2.9.13)
+pyyaml>=6.0
+requests>=2.31
+openpyxl>=3.1
+pypdf>=4.0
+streamlit>=1.35       # (1.68.0)
+pytest>=8
+# Optional
+pyspark>=3.5          # (4.2.0) needs Java 17+; without it the pipeline uses the pandas engine
+python-dotenv>=1.0   # reads .env
+anthropic>=0.40       # LLM disclosure extractor (needs ANTHROPIC_API_KEY, see docs/llm_setup.md)

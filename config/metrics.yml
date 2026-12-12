@@ -1,0 +1,101 @@
+# Standard financial taxonomy. For each metric the XBRL tags are tried in order; the first tag a
+# company reports for a period wins, and the tag used is stored with the value for traceability.
+# period: duration (income / cash-flow items over a period) or instant (balance-sheet items at a date)
+revenue:
+  statement: income
+  period: duration
+  # 'Revenues' is sometimes used for a part of revenue (General Mills tags $2.1bn of its $19bn under it),
+  # so for revenue the LARGEST candidate for the period is taken instead of the first one
+  select: max
+  tags: [Revenues, RevenueFromContractWithCustomerExcludingAssessedTax, SalesRevenueNet, RevenueFromContractWithCustomerIncludingAssessedTax, SalesRevenueGoodsNet]
+cost_of_revenue:
+  statement: income
+  period: duration
+  # 'Revenues' is sometimes used for a part of revenue (General Mills tags $2.1bn of its $19bn under it),
+  # so for revenue the LARGEST candidate for the period is taken instead of the first one
+  select: max
+  tags: [CostOfRevenue, CostOfGoodsAndServicesSold, CostOfGoodsSold, CostOfServices]
+gross_profit:
+  statement: income
+  period: duration
+  tags: [GrossProfit]
+operating_income:
+  statement: income
+  period: duration
+  tags: [OperatingIncomeLoss]
+interest_expense:
+  statement: income
+  period: duration
+  tags: [InterestExpense, InterestExpenseNonoperating, InterestExpenseDebt, InterestAndDebtExpense, InterestPaidNet]
+pretax_income:
+  statement: income
+  period: duration
+  tags: [IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest, IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments, IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic]
+income_tax:
+  statement: income
+  period: duration
+  tags: [IncomeTaxExpenseBenefit]
+net_income:
+  statement: income
+  period: duration
+  tags: [NetIncomeLoss, ProfitLoss, NetIncomeLossAvailableToCommonStockholdersBasic]
+depreciation_amortization:
+  statement: cash_flow
+  period: duration
+  tags: [DepreciationDepletionAndAmortization, DepreciationAndAmortization, DepreciationAmortizationAndAccretionNet, Depreciation]
+operating_cash_flow:
+  statement: cash_flow
+  period: duration
+  tags: [NetCashProvidedByUsedInOperatingActivities, NetCashProvidedByUsedInOperatingActivitiesContinuingOperations]
+capex:
+  statement: cash_flow
+  period: duration
+  tags: [PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets, PaymentsForCapitalImprovements]
+dividends_paid:
+  statement: cash_flow
+  period: duration
+  tags: [PaymentsOfDividends, PaymentsOfDividendsCommonStock]
+total_assets:
+  statement: balance
+  period: instant
+  tags: [Assets]
+current_assets:
+  statement: balance
+  period: instant
+  tags: [AssetsCurrent]
+cash:
+  statement: balance
+  period: instant
+  tags: [CashAndCashEquivalentsAtCarryingValue, CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents, Cash]
+inventory:
+  statement: balance
+  period: instant
+  tags: [InventoryNet, InventoryFinishedGoodsNetOfReserves]
+receivables:
+  statement: balance
+  period: instant
+  tags: [AccountsReceivableNetCurrent, ReceivablesNetCurrent]
+total_liabilities:
+  statement: balance
+  period: instant
+  tags: [Liabilities]
+current_liabilities:
+  statement: balance
+  period: instant
+  tags: [LiabilitiesCurrent]
+long_term_debt:
+  statement: balance
+  period: instant
+  tags: [LongTermDebtNoncurrent, LongTermDebt, LongTermDebtAndCapitalLeaseObligations, LongTermDebtNoncurrentExcludingCurrentMaturities]
+short_term_debt:
+  statement: balance
+  period: instant
+  tags: [LongTermDebtCurrent, DebtCurrent, ShortTermBorrowings, CommercialPaper, LongTermDebtAndCapitalLeaseObligationsCurrent]
+total_equity:
+  statement: balance
+  period: instant
+  tags: [StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest]
+liabilities_and_equity:
+  statement: balance
+  period: instant
+  tags: [LiabilitiesAndStockholdersEquity]

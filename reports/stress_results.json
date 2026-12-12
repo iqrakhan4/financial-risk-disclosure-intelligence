@@ -1,0 +1,133 @@
+{
+  "companies": 27,
+  "skipped_missing_inputs": [
+    "EXPD",
+    "AAPL"
+  ],
+  "macro_years_sampled_from": "1991-01-01 to 2025-12-01",
+  "scenarios": [
+    {
+      "scenario": "base",
+      "revenue_shock": 0.0,
+      "cost_inflation": 0.0,
+      "rate_shock_pp": 0.0,
+      "basis": "latest fiscal year repeated; normal inflation assumed passed on in prices"
+    },
+    {
+      "scenario": "adverse",
+      "revenue_shock": -0.08665294737445567,
+      "cost_inflation": 0.03193597602244147,
+      "rate_shock_pp": 2.25,
+      "basis": "half of the worst 12-month moves on record"
+    },
+    {
+      "scenario": "severe",
+      "revenue_shock": -0.17330589474891134,
+      "cost_inflation": 0.06387195204488294,
+      "rate_shock_pp": 4.5,
+      "basis": "worst 12-month moves: output 2020-04-01, inflation 2022-06-01, rates 2023-04-01"
+    }
+  ],
+  "worst_moves": {
+    "output": -0.17330589474891134,
+    "inflation": 0.08979361103105798,
+    "rate": 4.5
+  },
+  "worst_move_dates": {
+    "output": "2020-04-01",
+    "inflation": "2022-06-01",
+    "rate": "2023-04-01"
+  },
+  "severe": {
+    "median_ebit_change": -0.5054321332918567,
+    "companies_coverage_below_1_5x": [
+      "KHC",
+      "INTC",
+      "CVX",
+      "FDX",
+      "CHRW",
+      "PSX",
+      "PFE",
+      "UPS",
+      "VLO"
+    ],
+    "companies_ebit_negative": [
+      "KHC",
+      "INTC",
+      "CVX",
+      "FDX",
+      "CHRW",
+      "PSX",
+      "UPS",
+      "VLO"
+    ]
+  },
+  "monte_carlo": {
+    "simulations_per_company": 1000,
+    "highest_share_below_1_5x": [
+      {
+        "ticker": "KHC",
+        "simulations": 1000,
+        "coverage_p05": -6.65,
+        "coverage_p50": -4.776,
+        "coverage_p95": -4.177,
+        "share_below_1_5x": 1.0,
+        "share_ebit_negative": 1.0
+      },
+      {
+        "ticker": "INTC",
+        "simulations": 1000,
+        "coverage_p05": -6.503,
+        "coverage_p50": -1.593,
+        "coverage_p95": 1.089,
+        "share_below_1_5x": 0.969,
+        "share_ebit_negative": 0.835
+      },
+      {
+        "ticker": "PSX",
+        "simulations": 1000,
+        "coverage_p05": -10.217,
+        "coverage_p50": 3.173,
+        "coverage_p95": 15.871,
+        "share_below_1_5x": 0.427,
+        "share_ebit_negative": 0.356
+      },
+      {
+        "ticker": "VLO",
+        "simulations": 1000,
+        "coverage_p05": -15.263,
+        "coverage_p50": 7.935,
+        "coverage_p95": 33.76,
+        "share_below_1_5x": 0.344,
+        "share_ebit_negative": 0.303
+      },
+      {
+        "ticker": "PFE",
+        "simulations": 1000,
+        "coverage_p05": -0.903,
+        "coverage_p50": 4.139,
+        "coverage_p95": 10.127,
+        "share_below_1_5x": 0.214,
+        "share_ebit_negative": 0.094
+      }
+    ]
+  },
+  "assumptions": {
+    "sector_output_sensitivity": {
+      "Consumer": 0.4,
+      "Technology": 0.9,
+      "Healthcare": 0.3,
+      "Energy": 2.0,
+      "Logistics": 1.2
+    },
+    "sector_variable_cost_share": {
+      "Consumer": 0.65,
+      "Technology": 0.45,
+      "Healthcare": 0.5,
+      "Energy": 0.75,
+      "Logistics": 0.6
+    },
+    "debt_repricing_share": 0.35,
+    "idiosyncratic_noise_scale": 0.5
+  }
+}

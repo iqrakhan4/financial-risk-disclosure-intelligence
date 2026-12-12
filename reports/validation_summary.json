@@ -1,0 +1,76 @@
+{
+  "checks_run": 2358,
+  "error_checks": 1801,
+  "error_pass_rate": 0.9777901166018879,
+  "warnings_raised": 38,
+  "restatements_logged": 129,
+  "companies_with_restatements": 16,
+  "by_check": [
+    {
+      "check_id": "V1_core_metric_present",
+      "severity": "error",
+      "sum": 1160,
+      "count": 1200,
+      "pass_rate": 0.9666666666666667
+    },
+    {
+      "check_id": "V2_assets_equal_liabilities_plus_equity",
+      "severity": "error",
+      "sum": 145,
+      "count": 145,
+      "pass_rate": 1.0
+    },
+    {
+      "check_id": "V3_liabilities_plus_equity_components",
+      "severity": "warning",
+      "sum": 93,
+      "count": 95,
+      "pass_rate": 0.9789473684210527
+    },
+    {
+      "check_id": "V4_current_assets_within_total",
+      "severity": "error",
+      "sum": 145,
+      "count": 145,
+      "pass_rate": 1.0
+    },
+    {
+      "check_id": "V4_positive_revenue_and_assets",
+      "severity": "error",
+      "sum": 145,
+      "count": 145,
+      "pass_rate": 1.0
+    },
+    {
+      "check_id": "V5_abnormal_yoy_change",
+      "severity": "warning",
+      "sum": 396,
+      "count": 432,
+      "pass_rate": 0.9166666666666666
+    },
+    {
+      "check_id": "V6_fiscal_year_length",
+      "severity": "error",
+      "sum": 145,
+      "count": 145,
+      "pass_rate": 1.0
+    },
+    {
+      "check_id": "V7_quarters_sum_to_year",
+      "severity": "error",
+      "sum": 21,
+      "count": 21,
+      "pass_rate": 1.0
+    },
+    {
+      "check_id": "V8_no_conflicting_values_in_a_filing",
+      "severity": "warning",
+      "sum": 30,
+      "count": 30,
+      "pass_rate": 1.0
+    }
+  ],
+  "companies_with_missing_core_metrics": [
+    "XOM"
+  ]
+}

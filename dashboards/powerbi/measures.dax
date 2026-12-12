@@ -1,0 +1,40 @@
+// FinScope DAX measures. Tables from PostgreSQL schemas core and esg.
+
+// ---------- Financial health ----------
+Revenue = CALCULATE ( SUM ( fact_financial_statements[value] ), fact_financial_statements[metric] = "revenue", fact_financial_statements[fiscal_quarter] = "FY" )
+EBIT = CALCULATE ( SUM ( fact_financial_statements[value] ), fact_financial_statements[metric] = "ebit", fact_financial_statements[fiscal_quarter] = "FY" )
+Net Income = CALCULATE ( SUM ( fact_financial_statements[value] ), fact_financial_statements[metric] = "net_income", fact_financial_statements[fiscal_quarter] = "FY" )
+Total Assets = CALCULATE ( SUM ( fact_financial_statements[value] ), fact_financial_statements[metric] = "total_assets", fact_financial_statements[fiscal_quarter] = "FY" )
+Revenue PY = CALCULATE ( [Revenue], FILTER ( ALL ( fact_financial_statements[fiscal_year] ), fact_financial_statements[fiscal_year] = MAX ( fact_financial_statements[fiscal_year] ) - 1 ) )
+Revenue Growth % = DIVIDE ( [Revenue] - [Revenue PY], ABS ( [Revenue PY] ) )
+EBIT Margin = DIVIDE ( [EBIT], [Revenue] )
+Quarterly Revenue = CALCULATE ( SUM ( fact_financial_statements[value] ), fact_financial_statements[metric] = "revenue", fact_financial_statements[fiscal_quarter] <> "FY" )
+
+// ---------- Ratios and benchmarking (use with a slicer on fact_financial_ratios[ratio]) ----------
+Ratio Value = AVERAGE ( fact_financial_ratios[value] )
+Peer Median = AVERAGE ( fact_financial_ratios[peer_median] )
+Gap to Peer = [Ratio Value] - [Peer Median]
+Peer Percentile = AVERAGE ( fact_financial_ratios[peer_percentile] )
+Above Peer Median = IF ( [Ratio Value] > [Peer Median], "Above", "Below" )
+
+// ---------- Risk ----------
+Interest Coverage = CALCULATE ( [Ratio Value], fact_financial_ratios[ratio] = "interest_coverage" )
+Net Debt to EBITDA = CALCULATE ( [Ratio Value], fact_financial_ratios[ratio] = "net_debt_to_ebitda" )
+Earnings Volatility = CALCULATE ( [Ratio Value], fact_financial_ratios[ratio] = "earnings_volatility" )
+Companies Below 1.5x = CALCULATE ( DISTINCTCOUNT ( fact_stress_results[ticker] ), fact_stress_results[interest_coverage] < 1.5 )
+Stressed Coverage = AVERAGE ( fact_stress_results[interest_coverage] )
+Stressed EBIT Change = AVERAGE ( fact_stress_results[ebit_change_pct] )
+MC Share Below 1.5x = AVERAGE ( fact_monte_carlo[share_below_1_5x] )
+
+// ---------- Data quality ----------
+Checks Run = COUNTROWS ( data_validation_log )
+Error Pass Rate = DIVIDE ( CALCULATE ( COUNTROWS ( data_validation_log ), data_validation_log[severity] = "error", data_validation_log[passed] = TRUE () ),
+                           CALCULATE ( COUNTROWS ( data_validation_log ), data_validation_log[severity] = "error" ) )
+Open Warnings = CALCULATE ( COUNTROWS ( data_validation_log ), data_validation_log[severity] = "warning", data_validation_log[passed] = FALSE () )
+Restatements = COUNTROWS ( fact_restatements )
+
+// ---------- ESG ----------
+Scope 1 = CALCULATE ( SUM ( fact_esg_disclosures[value] ), fact_esg_disclosures[metric] = "scope1" )
+Scope 2 Market = CALCULATE ( SUM ( fact_esg_disclosures[value] ), fact_esg_disclosures[metric] = "scope2_market" )
+Scope 3 = CALCULATE ( SUM ( fact_esg_disclosures[value] ), fact_esg_disclosures[metric] = "scope3" )
+Verified Share = DIVIDE ( CALCULATE ( COUNTROWS ( fact_esg_disclosures ), fact_esg_disclosures[review_status] = "verified" ), COUNTROWS ( fact_esg_disclosures ) )

@@ -1,0 +1,37 @@
+{
+  "ratios": 30,
+  "values": 4155,
+  "companies": 29,
+  "sector_medians_latest_year": {
+    "Consumer": {
+      "interest_coverage": 9.72,
+      "net_debt_to_ebitda": 2.053,
+      "operating_margin": 0.153,
+      "revenue_growth": -0.008
+    },
+    "Energy": {
+      "interest_coverage": 11.762,
+      "net_debt_to_ebitda": 0.848,
+      "operating_margin": 0.111,
+      "revenue_growth": -0.055
+    },
+    "Healthcare": {
+      "interest_coverage": 12.252,
+      "net_debt_to_ebitda": 1.814,
+      "operating_margin": 0.207,
+      "revenue_growth": 0.025
+    },
+    "Logistics": {
+      "interest_coverage": 7.522,
+      "net_debt_to_ebitda": 1.562,
+      "operating_margin": 0.092,
+      "revenue_growth": -0.012
+    },
+    "Technology": {
+      "interest_coverage": 7.382,
+      "net_debt_to_ebitda": 0.232,
+      "operating_margin": 0.314,
+      "revenue_growth": 0.074
+    }
+  }
+}

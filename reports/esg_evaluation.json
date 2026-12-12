@@ -1,0 +1,43 @@
+{
+  "reports_processed": [
+    "2025-Microsoft-Environmental-Sustainability-Report-PDF.pdf",
+    "2025-ups-gri.pdf",
+    "consolidated-2025-health-for-humanity-report-jnj.pdf",
+    "cp-2025-ssi-report.pdf"
+  ],
+  "reports_skipped": [
+    "P_G_ISC-_Bio_Medical_Waste_Genereation_-_Jan_to_December_2025.pdf"
+  ],
+  "llm_extractor": "skipped: no ANTHROPIC_API_KEY",
+  "llm_runs": {
+    "2025-Microsoft-Environmental-Sustainability-Report-PDF.pdf": {
+      "status": "skipped: no ANTHROPIC_API_KEY"
+    },
+    "2025-ups-gri.pdf": {
+      "status": "skipped: no ANTHROPIC_API_KEY"
+    },
+    "consolidated-2025-health-for-humanity-report-jnj.pdf": {
+      "status": "skipped: no ANTHROPIC_API_KEY"
+    },
+    "cp-2025-ssi-report.pdf": {
+      "status": "skipped: no ANTHROPIC_API_KEY"
+    }
+  },
+  "rejected_by_citation_check": {},
+  "agreement_rules_vs_llm": null,
+  "values_extracted": 36,
+  "evaluation": {
+    "rules": {
+      "labelled_items": 42,
+      "disclosed_items": 36,
+      "not_disclosed_items": 6,
+      "extracted_in_scope": 36,
+      "correct": 36,
+      "precision": 1.0,
+      "recall": 1.0,
+      "invented_values_for_not_disclosed": 0,
+      "citation_verified_rate": 1.0,
+      "extra_values_outside_answer_key": 0
+    }
+  }
+}

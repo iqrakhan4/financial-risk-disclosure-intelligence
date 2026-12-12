@@ -1,0 +1,35 @@
+name: pipeline-and-tests
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: finscope
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/finscope
+      RAW_DIR: data/sample          # 2 companies + 3 FRED series committed in the repo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: pytest -q tests/test_normalize.py tests/test_models.py
+      - name: Pipeline on the sample (PySpark flatten, normalise, validate, ratios, stress test)
+        run: python run_pipeline.py --engine spark
+      - name: Warehouse tests
+        run: pytest -q tests/test_warehouse.py
